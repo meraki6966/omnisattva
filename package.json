@@ -1,0 +1,18 @@
+{
+  "name": "omnisattva",
+  "version": "1.0.0",
+  "description": "Omnisattva — Mental Clarity App by Meraki is Love",
+  "private": true,
+  "scripts": {
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build:client": "cd client && npm run build",
+    "build:server": "cd server && npm run build",
+    "install:all": "cd client && npm install && cd ../server && npm install",
+    "db:init": "cd server && npm run db:init",
+    "db:seed": "cd server && npm run db:seed",
+    "db:reset": "cd server && npm run db:reset"
+  },
+  "author": "Meraki is Love LLC",
+  "license": "UNLICENSED"
+}

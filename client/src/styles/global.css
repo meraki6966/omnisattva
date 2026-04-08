@@ -1,0 +1,185 @@
+:root {
+  /* Omnisattva Color Palette - Earth + Ocean */
+  --sage: #8B9E7C;
+  --sage-dark: #7A8E6C;
+  --ocean: #6B8EAE;
+  --ocean-dark: #5A7D9D;
+  --ocean-light: #7A9BB5;
+  --cream: #F5F0E8;
+  --cream-dark: #EDE8DF;
+  --warm-brown: #8B6F4E;
+  --gold: #C4A96A;
+  --charcoal: #2C2C2C;
+  --card-bg: #FDFBF7;
+
+  /* Functional */
+  --bg-gradient: linear-gradient(180deg, var(--cream) 0%, var(--cream-dark) 40%, #E6E9ED 100%);
+  --shadow-soft: 0 4px 20px rgba(107, 142, 174, 0.08);
+  --shadow-hover: 0 8px 24px rgba(107, 142, 174, 0.14);
+  --shadow-ocean: 0 4px 14px rgba(107, 142, 174, 0.35);
+  --radius: 16px;
+  --radius-sm: 12px;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'DM Sans', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-gradient);
+  color: var(--charcoal);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  max-width: 430px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+}
+
+input, textarea, button {
+  font-family: var(--font-body);
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--ocean-light);
+  border-radius: 4px;
+}
+
+/* Safe area for mobile */
+@supports (padding-top: env(safe-area-inset-top)) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Smooth scroll + iOS momentum */
+html {
+  scroll-behavior: smooth;
+}
+
+.scroll-y {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── Keyframes ─────────────────────────────────────────────────── */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes streakPulse {
+  0%, 100% { transform: scale(1); }
+  40%       { transform: scale(1.18); }
+  70%       { transform: scale(0.95); }
+}
+
+@keyframes bounceIn {
+  0%   { transform: scale(0.75); opacity: 0; }
+  55%  { transform: scale(1.12); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Utility animation classes ─────────────────────────────────── */
+
+/* Page-level entrance — add to outermost div of each page */
+.page-enter {
+  animation: pageEnter 0.22s ease-out both;
+}
+
+/* Staggered card/item fade — set --delay via inline style */
+.animate-item {
+  opacity: 0;
+  animation: fadeInUp 0.32s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Skeleton shimmer loader */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(107, 142, 174, 0.07) 25%,
+    rgba(107, 142, 174, 0.15) 50%,
+    rgba(107, 142, 174, 0.07) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 10px;
+}
+
+/* Streak badge pulse on new streak */
+.streak-pulse {
+  animation: streakPulse 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Check-in complete bounce */
+.bounce-in {
+  animation: bounceIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+/* ── Micro-interactions ─────────────────────────────────────────── */
+
+/* Button press scale — applies to all buttons unless overridden */
+button:active:not([disabled]) {
+  transform: scale(0.97);
+  transition: transform 0.1s ease;
+}
+
+/* Tappable card lift */
+.card-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+.card-lift:active {
+  transform: translateY(0) scale(0.99);
+  box-shadow: var(--shadow-soft);
+}

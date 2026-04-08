@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="splashBg" cx="50%" cy="42%" r="70%">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#EDE8DF"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1024" height="1024" fill="url(#splashBg)"/>
+
+  <!-- Icon: outer ring (ocean blue) -->
+  <circle cx="512" cy="400" r="158" fill="none" stroke="#6B8EAE" stroke-width="25"/>
+
+  <!-- Icon: inner ring (sage green) -->
+  <circle cx="512" cy="400" r="100" fill="none" stroke="#8B9E7C" stroke-width="20"/>
+
+  <!-- Icon: sprout stem -->
+  <line x1="512" y1="448" x2="512" y2="358" stroke="#8B9E7C" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Icon: left leaf -->
+  <path d="M512,422 C497,408 484,390 498,374 C508,380 514,404 512,422Z" fill="#8B9E7C"/>
+
+  <!-- Icon: right leaf -->
+  <path d="M512,408 C527,392 542,373 527,357 C517,365 510,389 512,408Z" fill="#6B8EAE" opacity="0.72"/>
+
+  <!-- App name: Omnisattva -->
+  <!-- Using geometric text since SVG fonts aren't embedded — clean sans-serif fallback -->
+  <text
+    x="512"
+    y="618"
+    font-family="'Cormorant Garamond', 'Georgia', serif"
+    font-size="72"
+    font-weight="300"
+    fill="#2C2C2C"
+    text-anchor="middle"
+    letter-spacing="2"
+  >Omnisattva</text>
+
+  <!-- Tagline -->
+  <text
+    x="512"
+    y="672"
+    font-family="'DM Sans', 'Helvetica Neue', sans-serif"
+    font-size="26"
+    font-weight="400"
+    fill="#6B8EAE"
+    text-anchor="middle"
+    letter-spacing="0.5"
+  >Clarity from the inside out</text>
+
+  <!-- Divider -->
+  <line x1="452" y1="710" x2="572" y2="710" stroke="#8B9E7C" stroke-width="1" opacity="0.4"/>
+
+  <!-- Byline -->
+  <text
+    x="512"
+    y="880"
+    font-family="'DM Sans', 'Helvetica Neue', sans-serif"
+    font-size="20"
+    font-weight="400"
+    fill="#8B9E7C"
+    text-anchor="middle"
+    letter-spacing="3"
+    text-transform="uppercase"
+    opacity="0.6"
+  >by Meraki is Love</text>
+</svg>

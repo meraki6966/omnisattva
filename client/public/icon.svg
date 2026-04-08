@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bgGrad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="100%" stop-color="#EDE8DF"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Rounded square background -->
+  <rect width="512" height="512" rx="110" ry="110" fill="url(#bgGrad)"/>
+
+  <!-- Outer ring: ocean blue -->
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#6B8EAE" stroke-width="28"/>
+
+  <!-- Inner ring: sage green -->
+  <circle cx="256" cy="256" r="112" fill="none" stroke="#8B9E7C" stroke-width="22"/>
+
+  <!-- Sprout stem -->
+  <line x1="256" y1="305" x2="256" y2="194" stroke="#8B9E7C" stroke-width="9" stroke-linecap="round"/>
+
+  <!-- Left leaf (sage green) -->
+  <path d="M256,270 C238,254 222,230 240,210 C252,218 259,248 256,270Z" fill="#8B9E7C"/>
+
+  <!-- Right leaf (ocean blue, slightly higher) -->
+  <path d="M256,252 C274,234 292,208 274,190 C262,200 253,230 256,252Z" fill="#6B8EAE" opacity="0.72"/>
+</svg>
